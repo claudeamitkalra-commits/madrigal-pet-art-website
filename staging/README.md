@@ -43,3 +43,9 @@ No Hostinger credentials are stored in this repo. Deploy manually from hPanel / 
 |--------|---------------|------------------|
 | Live Spanish / COP | `/index.html` (repo root) | `public_html/` |
 | Staging EN / USD | `/staging/index.html` | `public_html/staging/` |
+
+## User journey (search → lead)
+
+See [`USER-JOURNEY.md`](USER-JOURNEY.md) for the mermaid flowchart (plus rendered [`user-journey.png`](user-journey.png) / [`user-journey.svg`](user-journey.svg)) covering discovery → on-page sections → pricing/FAQ decisions → WhatsApp / email / form → lead at `contacto@` / WhatsApp. Intended public EN journey; staging remains noindex until cutover.
+
+Upload note: the journey markdown/diagrams are **docs for the PR** — they do not need to be uploaded to Hostinger `public_html/staging` unless you want them public.
