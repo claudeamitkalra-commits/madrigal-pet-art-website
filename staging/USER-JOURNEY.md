@@ -1,105 +1,118 @@
 # EN / USD site — user journey (search → lead)
 
-How a visitor is meant to move through the **Madrigal Pet Art English / USD** page — from discovery to a lead at WhatsApp or `contacto@madrigalpetart.com`.
+How a visitor is meant to move through the **Madrigal Pet Art English / USD** experience — from discovery to a lead at WhatsApp or `contacto@madrigalpetart.com`.
 
-**Today:** `staging.madrigalpetart.com` is `noindex,nofollow` (preview only).  
-**Intended:** same page flow once the EN / USD build is public (indexable). Spanish / COP stays on the live apex site.
+**Today:** staging pages are `noindex,nofollow` (preview only).  
+**Intended:** same flows once EN / USD is public. Spanish / COP stays on the live apex site.
+
+**Two entry surfaces**
+
+| Surface | Path | Role |
+|---------|------|------|
+| Full EN brochure | `index.html` | Search / Instagram / general browse — full galleries |
+| Partner short path | [`memorial.html`](memorial.html) | Pet-loss / memorial partners, soft outreach, ads later |
 
 Rendered: [`user-journey.svg`](user-journey.svg) · [`user-journey.png`](user-journey.png)
 
-![Search to lead journey for the EN/USD page](user-journey.png)
+![Search to lead journey including partner short path](user-journey.png)
 
 ```mermaid
 flowchart TB
   subgraph DISC["1 · Discovery"]
     direction LR
-    G["Google"]
-    AI["AI Overviews<br/>FAQ + LocalBusiness"]
-    IG["Instagram<br/>@madrigalpetart"]
-    REF["Referral"]
+    G["Google / AI Overviews"]
+    IG["Instagram"]
+    REF["General referral"]
+    PART["Partner / memorial referral<br/>Paws at Peace · AMC Social Work<br/>Bideawee · soft outreach"]
   end
 
-  LAND["2 · Land — EN / USD page<br/>#hero · logo · Medellín &amp; New York Metro<br/>CTA: Commission yours → #contact<br/>Floating WhatsApp available immediately"]
+  FULL["2a · Full EN page<br/>index.html · #hero<br/>Tell me about your pet"]
+  SHORT["2b · Partner short path<br/>memorial.html<br/>Likeness made with care"]
 
-  DISC --> LAND
+  G --> FULL
+  IG --> FULL
+  REF --> FULL
+  PART --> SHORT
+  FULL -->|"Memorial &amp; gifts nav / services lane"| SHORT
 
-  subgraph PAGE["3 · On-page flow — scroll order &amp; sticky nav"]
+  subgraph PAGE["3a · Full page scroll"]
     direction TB
-    A["#about — Vet / anesthesiologist · artist"]
-    S["#services — Portraits · Sculptures · Prints<br/>tags: $550–$2,000 · from $150"]
-    P["#gallery — Paintings<br/>Dogs &amp; cats · Other species · Flowers"]
-    PR["#pricing — Sizes &amp; Pricing · NY Metro / US<br/>USD ranges · size chips · FAQ"]
-    SC["#esculturas — Sculptures gallery"]
-    PRO["#process — Consult → Deposit → Create → Deliver"]
-    SH["#shipping — US handoff/ship · Colombia note"]
-    C["#contact — WhatsApp · email · form"]
-
-    A --> S --> P --> PR --> SC --> PRO --> SH --> C
+    A["About → Services → Paintings"]
+    PR["Sizes &amp; Pricing · FAQ"]
+    SC["Sculptures → Process → Shipping"]
+    C1["Contact"]
+    A --> PR --> SC --> C1
   end
 
-  LAND -->|"scroll or sticky nav"| A
-
-  subgraph DEC["4 · Decision points on this page"]
+  subgraph SHORTF["3b · Short path only"]
     direction TB
-    D1{"Portrait, sculpture,<br/>or prints?"}
-    D2{"USD range OK?<br/>Portraits $550–$2,000<br/>Sculptures from $150"}
-    D3{"FAQ clear?<br/>What · timeline · NY handoff · vet"}
-    D4{"Ready to inquire?"}
-    D1 --> D2 --> D3 --> D4
+    SH["Hero · NY Metro handoff early"]
+    SW["Curated work · proof strip"]
+    SK["Calm memorial / gift block"]
+    SR["USD ranges · tight FAQ"]
+    C2["Contact"]
+    SH --> SW --> SK --> SR --> C2
   end
 
-  S --> D1
-  P --> D1
-  SC --> D1
-  PR --> D2
-  PR --> D3
-  C --> D4
+  FULL --> A
+  SHORT --> SH
+
+  subgraph DEC["4 · Decisions"]
+    D1{"Portrait or keepsake?"}
+    D2{"USD range OK?<br/>$550–$2,000 / from ~$150"}
+    D3{"Ready to inquire?"}
+    D1 --> D2 --> D3
+  end
+
+  PR --> D1
+  SR --> D1
+  SK --> D1
 
   subgraph CONV["5 · Conversion → lead"]
-    direction TB
-    WA["WhatsApp<br/>Contact CTA or floating button<br/>wa.me/573337586938"]
-    EM["Email<br/>mailto:contacto@madrigalpetart.com"]
-    FORM["Contact form<br/>Name · Email · Subject · Message<br/>+ optional photo attach"]
-    FS["FormSubmit → contacto@madrigalpetart.com"]
-    FORM --> FS
+    WA["WhatsApp +57 333 758 6938"]
+    EM["Email contacto@"]
+    FORM["Short form + optional photos"]
   end
 
-  D4 --> WA
-  D4 --> EM
-  D4 --> FORM
-  LAND -.->|"anytime"| WA
-  PR -->|"Request your portrait"| C
+  D3 --> WA
+  D3 --> EM
+  D3 --> FORM
+  FULL -.->|"float anytime"| WA
+  SHORT -.->|"float anytime"| WA
 
-  LEAD["6 · Lead arrives<br/>WhatsApp +57 333 758 6938<br/>and/or contacto@madrigalpetart.com<br/>optional pet photos for personal quote"]
-
+  LEAD["6 · Lead arrives<br/>WhatsApp and/or contacto@madrigalpetart.com"]
   WA --> LEAD
   EM --> LEAD
-  FS --> LEAD
+  FORM --> LEAD
 
   classDef soft fill:#FDF8F8,stroke:#B76E79,color:#3A2830;
   classDef rose fill:#F0DEDE,stroke:#956068,color:#3A2830;
+  classDef partner fill:#fff3cd,stroke:#B76E79,color:#3A2830;
   classDef plum fill:#B76E79,stroke:#956068,color:#fff;
   classDef deep fill:#956068,stroke:#3A2830,color:#fff;
-  class G,AI,IG,REF soft;
-  class LAND,A,S,P,PR,SC,PRO,SH,C rose;
-  class WA,EM,FORM,FS plum;
+  class G,IG,REF soft;
+  class PART,SHORT,SHORTF,SH,SW,SK,SR,C2 partner;
+  class FULL,A,PR,SC,C1 rose;
+  class WA,EM,FORM plum;
   class LEAD deep;
 ```
 
 ## Legend — what each step is for
 
-| Step | Purpose on *this* site | Where visitor / lead lands |
-|------|------------------------|----------------------------|
-| **1. Discovery** | Find the EN / USD offer via Google, AI answers (FAQ + LocalBusiness JSON-LD), Instagram, or referral. *Staging is noindex today; diagram shows the intended public journey.* | EN page URL (staging now; public EN URL later). COP stays on `madrigalpetart.com`. |
-| **2. Land / hero** | Brand + offer in one screen; **Commission yours** jumps to Contact; floating WhatsApp can convert immediately. | `#hero` or WhatsApp chat. |
-| **3. Page flow** | Real scroll order (also sticky nav): About → Services → Paintings → **Sizes & Pricing** → Sculptures → Process → Shipping → Contact. | Anchors `#about` `#services` `#gallery` `#pricing` `#esculturas` `#process` `#shipping` `#contact`. |
-| **4. Decisions** | Portrait vs sculpture vs prints; whether **$550–$2,000** / **from $150** fits; FAQ (what she paints, 3–6 weeks, NY Metro handoff, veterinarian); then inquire. | Mostly `#services`, `#pricing` (+ FAQ), galleries, `#process`. |
-| **5. Conversion** | WhatsApp, email, or form (optional photos via FormSubmit). Pricing CTA **Request your portrait** → `#contact`. Float works from any section. | `wa.me/573337586938` · `mailto:contacto@madrigalpetart.com` · FormSubmit to same inbox. |
-| **6. Lead arrives** | Conversation with Alejandra for a personal quote — not a SKU checkout. | **WhatsApp +57 333 758 6938** and/or **contacto@madrigalpetart.com**. |
+| Step | Purpose | Where visitor / lead lands |
+|------|---------|----------------------------|
+| **1. Discovery** | Organic search / AI / Instagram / general referral **or** partner memorial referral (Paws at Peace, AMC Social Work, Bideawee, future soft ads). | Full EN URL **or** `memorial.html` short path. |
+| **2a. Full land** | Brochure hero on `index.html` — **Tell me about your pet** + soft link to memorial short path. | `#hero` → full scroll or WhatsApp float. |
+| **2b. Partner land** | Short-path hero: vet + hyperreal acrylic + Medellín & NY Metro; **in-person NY Metro handoff** called out early; primary CTA **Tell me about your pet**. | `memorial.html#hero`. |
+| **3a. Full flow** | About → Services → Paintings → Pricing/FAQ → Sculptures → Process → Shipping → Contact. Full galleries kept. | Anchors on `index.html`. |
+| **3b. Short flow** | Proof strip → curated 6 works → calm memorial/gift block → USD ranges → tight FAQ → contact. No 8-section brochure. | Sections on `memorial.html`. |
+| **4. Decisions** | Portrait vs keepsake; **$550–$2,000** / **from about $150**; 50% to begin; ~3–6 weeks; memorial OK. | Pricing + calm block + FAQ. |
+| **5. Conversion** | WhatsApp, email, or short form (optional photos). Float available on both pages. | `wa.me/573337586938` · `contacto@madrigalpetart.com`. |
+| **6. Lead arrives** | Personal quote conversation — not SKU checkout. Soft tone; no urgency. | WhatsApp and/or inbox. |
 
 ### Persistent shortcuts
 
-- Sticky nav → jump without full scroll  
-- Floating WhatsApp → convert from any section  
-- Hero **Commission yours** + pricing **Request your portrait** → `#contact`  
-- ES | EN → live Spanish / COP site for Colombia pricing; EN page stays USD range-only  
+- Full site sticky nav includes **Memorial & gifts** → `memorial.html`
+- Short path nav → Recent work · Keepsakes · Pricing · FAQ · Contact (+ link back to full site)
+- Floating WhatsApp on both pages
+- ES | EN / footer links → live Spanish COP site for Colombia pricing  

@@ -24,9 +24,14 @@ Do **not** overwrite the live Spanish / COP site at `public_html/` (apex / www).
 For a typical Hostinger File Manager pass:
 
 1. Upload `staging/index.html` to `public_html/staging/index.html` (replace the existing file).
-2. Assets (logo, about photo, galleries) are referenced from the live site (`https://www.madrigalpetart.com/...`), so you usually only need to replace the HTML unless you are also refreshing media.
+2. Optionally upload `staging/memorial.html` → `public_html/staging/memorial.html` (partner short path).
+3. Assets (logo, about photo, galleries) are referenced from the live site (`https://www.madrigalpetart.com/...`), so you usually only need to replace the HTML unless you are also refreshing media.
 
 No Hostinger credentials are stored in this repo. Deploy manually from hPanel / File Manager / FTP.
+
+## Partner / memorial landing (optional upload)
+
+[`memorial.html`](memorial.html) is a **short path** for pet-loss / memorial partners and future soft outreach (not the full 8-section brochure). Same constraints: EN + USD ranges only, `noindex,nofollow`, plum/rose brand, calm tone. Upload is optional until partners/ads are ready; journey docs stay in-repo for the PR.
 
 ## Staging requirements baked into this build
 
@@ -43,6 +48,7 @@ No Hostinger credentials are stored in this repo. Deploy manually from hPanel / 
 |--------|---------------|------------------|
 | Live Spanish / COP | `/index.html` (repo root) | `public_html/` |
 | Staging EN / USD | `/staging/index.html` | `public_html/staging/` |
+| Partner short path | `/staging/memorial.html` | `public_html/staging/memorial.html` (optional) |
 
 ## User journey (search → lead)
 
