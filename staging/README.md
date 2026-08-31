@@ -1,0 +1,45 @@
+# Staging EN / USD — upload notes
+
+This folder is the **English + USD** staging artifact for Hostinger.
+
+## Upload path
+
+Upload the contents of this folder to the Hostinger staging docroot:
+
+```text
+public_html/staging/
+```
+
+So that `staging/index.html` becomes:
+
+```text
+public_html/staging/index.html
+→ https://staging.madrigalpetart.com/
+```
+
+Do **not** overwrite the live Spanish / COP site at `public_html/` (apex / www).
+
+## What to upload
+
+For a typical Hostinger File Manager pass:
+
+1. Upload `staging/index.html` to `public_html/staging/index.html` (replace the existing file).
+2. Assets (logo, about photo, galleries) are referenced from the live site (`https://www.madrigalpetart.com/...`), so you usually only need to replace the HTML unless you are also refreshing media.
+
+No Hostinger credentials are stored in this repo. Deploy manually from hPanel / File Manager / FTP.
+
+## Staging requirements baked into this build
+
+- `noindex,nofollow`
+- Yellow staging banner: “Staging preview — not the live site…”
+- English copy + **USD ranges only** (portraits typically $550–$2,000; sculptures from $150)
+- No COP SKU price table
+- FAQ markup + `FAQPage` + `LocalBusiness` JSON-LD
+- WhatsApp floating CTA + contact form
+
+## Live vs staging split
+
+| Surface | Path in repo | Hostinger target |
+|--------|---------------|------------------|
+| Live Spanish / COP | `/index.html` (repo root) | `public_html/` |
+| Staging EN / USD | `/staging/index.html` | `public_html/staging/` |
