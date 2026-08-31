@@ -919,18 +919,32 @@
         }
 
         .contact-form {
+            display: block;
             max-width: 600px;
+            width: 100%;
             margin: 0 auto 3rem;
             text-align: left;
         }
 
+        .contact-form .form-row,
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 1rem;
+            margin: 0;
+            width: 100%;
         }
 
+        .contact-form .form-group,
         .form-group {
+            display: block;
+            margin: 0 0 1.2rem;
+            width: 100%;
+            min-width: 0;
+            text-align: left;
+        }
+
+        .contact-form .form-row .form-group {
             margin-bottom: 1.2rem;
         }
 
@@ -940,15 +954,19 @@
             letter-spacing: 1px;
             text-transform: uppercase;
             color: var(--text-medium);
-            margin-bottom: 0.4rem;
+            margin: 0 0 0.4rem;
             font-weight: 500;
         }
 
         .form-group input[type="text"],
         .form-group input[type="email"],
+        .form-group input[type="file"],
         .form-group select,
         .form-group textarea {
+            display: block;
             width: 100%;
+            max-width: 100%;
+            margin: 0;
             padding: 12px 16px;
             border: 1px solid var(--pale-pink);
             background: white;
@@ -968,11 +986,14 @@
 
         .form-group textarea {
             resize: vertical;
-            min-height: 100px;
+            min-height: 120px;
         }
 
         .file-input {
+            display: block;
             width: 100%;
+            max-width: 100%;
+            margin: 0;
             padding: 12px;
             border: 2px dashed var(--pale-pink);
             background: rgba(255,255,255,0.7);
@@ -981,6 +1002,7 @@
             font-size: 0.85rem;
             color: var(--text-medium);
             transition: border-color 0.3s;
+            box-sizing: border-box;
         }
 
         .file-input:hover {
@@ -988,22 +1010,43 @@
         }
 
         .file-hint {
+            display: block;
             font-size: 0.75rem;
             color: var(--text-medium);
             opacity: 0.7;
-            margin-top: 0.3rem;
+            margin-top: 0.35rem;
         }
 
+        .contact-form .form-submit,
         .form-submit {
             display: block;
             width: 100%;
-            margin-top: 0.5rem;
+            max-width: 100%;
+            margin-top: 0.35rem;
+            padding: 14px 28px;
             cursor: pointer;
-            border: none;
+            border: 1.5px solid var(--plum-dark);
+            background: var(--plum-dark);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-sizing: border-box;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .contact-form .form-submit:hover,
+        .form-submit:hover {
+            background: var(--rose-accent);
+            border-color: var(--rose-accent);
+            color: #fff;
         }
 
         @media (max-width: 768px) {
-            .form-row { grid-template-columns: 1fr; }
+            .form-row,
+            .contact-form .form-row { grid-template-columns: 1fr; }
         }
 
         .contact-intro {
@@ -1011,7 +1054,7 @@
             font-size: 1.3rem;
             color: var(--text-medium);
             line-height: 1.7;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
         }
 
         .contact-methods {
@@ -1534,42 +1577,6 @@
             margin-bottom: 2.4rem;
         }
 
-        .contact-form .form-group input,
-        .contact-form .form-group select,
-        .contact-form .form-group textarea,
-        .contact-form input[type="text"],
-        .contact-form input[type="email"],
-        .contact-form select,
-        .contact-form textarea {
-            width: 100%;
-            padding: 12px 16px;
-            border: 1px solid var(--pale-pink);
-            background: white;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.9rem;
-            color: var(--text-dark);
-            outline: none;
-            margin-bottom: 0.9rem;
-            transition: border-color 0.3s ease;
-        }
-
-        .contact-form select { margin-bottom: 0.9rem; }
-
-        .contact-form button.form-submit,
-        .contact-form .form-submit {
-            width: 100%;
-            margin-top: 0.4rem;
-            cursor: pointer;
-            border: none;
-            background: var(--plum-dark);
-            color: #fff;
-        }
-
-        .contact-form .form-submit:hover {
-            background: var(--rose-accent);
-            color: #fff;
-        }
-
         footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
         footer a:hover { color: #fff; }
         footer .footer-inner p { margin-bottom: 0.35rem; }
@@ -1923,7 +1930,7 @@
         <div class="contact-content fade-in">
             <p class="contact-intro">
                 Every piece begins with a conversation. Tell me about your pet —
-                WhatsApp is usually fastest for NY Metro commissions.
+                WhatsApp or email is fine.
             </p>
             <div class="contact-cta-row">
                 <a class="btn-solid" href="https://wa.me/573337586938?text=Hi%2C%20I%27d%20like%20to%20commission%20a%20pet%20portrait" target="_blank" rel="noopener noreferrer">WhatsApp +57 333 758 6938</a>
@@ -1962,7 +1969,7 @@
                     <input type="file" name="attachment" id="attachment" accept="image/*" multiple class="file-input">
                     <div class="file-hint">You can select several images at once</div>
                 </div>
-                <button type="submit" class="btn-primary form-submit">Send message</button>
+                <button type="submit" class="form-submit">Send message</button>
             </form>
             <div class="contact-methods">
                 <div class="contact-method">
